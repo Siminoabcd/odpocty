@@ -2,6 +2,7 @@ import "server-only";
 import postgres from "postgres";
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "./schema";
+import { databaseUrl } from "./url";
 
 export type DB = PostgresJsDatabase<typeof schema>;
 
@@ -9,12 +10,8 @@ export type DB = PostgresJsDatabase<typeof schema>;
 const globalForDb = globalThis as unknown as { __db?: DB };
 
 function createDb(): DB {
-  const url = process.env.DATABASE_URL;
-  if (!url) {
-    throw new Error("DATABASE_URL is not set. See .env.example.");
-  }
   // prepare:false keeps it compatible with Neon/Supabase connection poolers.
-  const client = postgres(url, { prepare: false, max: 1 });
+  const client = postgres(databaseUrl(), { prepare: false, max: 1 });
   return drizzle(client, { schema });
 }
 

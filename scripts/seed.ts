@@ -6,13 +6,12 @@ import { and, eq, notInArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { meters, places } from "../src/db/schema";
 import { seedPlaces } from "../src/db/seed-data";
+import { databaseUrl } from "../src/db/url";
 
 config({ path: [".env.local", ".env"], quiet: true });
 
 async function main() {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL is not set");
-  const client = postgres(url, { max: 1, prepare: false });
+  const client = postgres(databaseUrl(), { max: 1, prepare: false });
   const db = drizzle(client);
 
   for (const [i, p] of seedPlaces.entries()) {
