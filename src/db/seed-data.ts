@@ -17,7 +17,7 @@ export const seedPlaces: SeedPlace[] = [
   { name: "šatne Agro-trans-kúp.ubyt.", meters: [electricity] },
   { name: "osvetlenie Agro-trans", meters: [electricity] },
   { name: "kancelária Agro-trans", meters: [electricity] },
-  { name: "Sklad PSV č. 1 - GLS", meters: [electricity] },
+  { name: "Sklad PSV č. 1 - GLS", meters: [{ utility: "electricity", label: "merač 1" }, { utility: "electricity", label: "merač 2" }] },
   { name: "Sklad PSV č. 2 - p. Horský", meters: [electricity] },
   { name: "Dielňa PSV AGS hl. el-mer", meters: [electricity] },
   { name: "Výroba okien", meters: [electricity] },
