@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f5f2;
+  --surface: #ffffff;
+  --ink: #1c1f1a;
+  --muted: #6b7166;
+  --line: #dfe2da;
+  --accent: #1f6f4a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f1e8;
+  --warn: #9a5b00;
+  --warn-soft: #fdf1dc;
+  --danger: #b42318;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121411;
+    --surface: #1b1e1a;
+    --ink: #e9ebe6;
+    --muted: #9aa094;
+    --line: #2c3029;
+    --accent: #4fbf87;
+    --accent-ink: #0d1a12;
+    --accent-soft: #1d3326;
+    --warn: #f0b45a;
+    --warn-soft: #3a2c14;
+    --danger: #f97066;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Numbers line up when they share a column. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
